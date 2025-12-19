@@ -1,0 +1,63 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'user-service'
+    static_configs:
+      - targets: ['user_service:8000']
+        labels:
+          service: 'user-service'
+
+  - job_name: 'catalog-service'
+    static_configs:
+      - targets: ['catalog_service:8000']
+        labels:
+          service: 'catalog-service'
+
+  - job_name: 'library-service'
+    static_configs:
+      - targets: ['library_service:8000']
+        labels:
+          service: 'library-service'
+
+  - job_name: 'reading-service'
+    static_configs:
+      - targets: ['reading_service:8000']
+        labels:
+          service: 'reading-service'
+
+  - job_name: 'rating-service'
+    static_configs:
+      - targets: ['rating_service:8000']
+        labels:
+          service: 'rating-service'
+
+  - job_name: 'review-service'
+    static_configs:
+      - targets: ['review_service:8000']
+        labels:
+          service: 'review-service'
+
+  - job_name: 'subscription-service'
+    static_configs:
+      - targets: ['subscription_service:8000']
+        labels:
+          service: 'subscription-service'
+
+  - job_name: 'recommendation-service'
+    static_configs:
+      - targets: ['recommendation_service:8000']
+        labels:
+          service: 'recommendation-service'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres_exporter:9187']
+        labels:
+          service: 'postgresql'
+
